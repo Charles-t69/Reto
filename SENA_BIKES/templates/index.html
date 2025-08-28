@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENA Bikes - Sistema de Alquiler</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                SENA Bikes
+            </a>
+            <div class="navbar-nav ms-auto">
+                {% if session.username %}
+                    <span class="navbar-text me-3">Hola, {{ session.username }}</span>
+                    <a href="/bikes" class="btn btn-outline-light me-2">Bicicletas</a>
+                    <a href="/events" class="btn btn-outline-info me-2">Eventos</a>
+                    <a href="/logout" class="btn btn-outline-warning">Cerrar Sesión</a>
+                {% else %}
+                    <a href="/login" class="btn btn-outline-light">Iniciar Sesión</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-4">Sistema de Alquiler de Bicicletas SENA</h1>
+            <p class="lead">Gestiona el alquiler de bicicletas para funcionarios y aprendices</p>
+            {% if not session.username %}
+                <a href="/login" class="btn btn-light btn-lg">Comenzar Ahora</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Alquiler de Bicicletas</h5>
+                        <p class="card-text">Sistema automatizado de alquiler con control de disponibilidad</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Descuentos por Estrato</h5>
+                        <p class="card-text">Tarifas diferenciadas según estrato socioeconómico</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Panel Administrativo</h5>
+                        <p class="card-text">Control total de ganancias y gestión de recursos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if session.username %}
+        <div class="text-center mt-4">
+            <a href="/bikes" class="btn btn-primary btn-lg">Ver Bicicletas Disponibles</a>
+            {% if session.es_admin %}
+                <a href="/admin" class="btn btn-success btn-lg ms-2">Panel Administrador</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p>SENA Bikes reto SENASOFT 2025</p>
+            <p>@SENA BIKES  DERECHOS RESERVADOS 2025</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
